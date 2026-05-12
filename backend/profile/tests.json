@@ -1,0 +1,18 @@
+{
+  "tests": [
+    {
+      "name": "Get profile by username",
+      "method": "GET",
+      "path": "/?username=testbax001",
+      "expectedStatus": 200,
+      "bodyMatcher": "none"
+    },
+    {
+      "name": "Get non-existent profile",
+      "method": "GET",
+      "path": "/?username=doesnotexist_xyz999",
+      "expectedStatus": 404,
+      "bodyMatcher": "none"
+    }
+  ]
+}

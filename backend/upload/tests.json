@@ -1,0 +1,12 @@
+{
+  "tests": [
+    {
+      "name": "Upload without auth",
+      "method": "POST",
+      "path": "/",
+      "body": {"data_url": "data:image/png;base64,abc"},
+      "expectedStatus": 401,
+      "bodyMatcher": "none"
+    }
+  ]
+}

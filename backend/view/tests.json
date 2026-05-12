@@ -1,0 +1,12 @@
+{
+  "tests": [
+    {
+      "name": "Increment view count",
+      "method": "POST",
+      "path": "/",
+      "body": {"username": "testbax001"},
+      "expectedStatus": 200,
+      "bodyMatcher": "none"
+    }
+  ]
+}

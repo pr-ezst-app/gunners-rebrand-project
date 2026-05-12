@@ -1,0 +1,28 @@
+{
+  "tests": [
+    {
+      "name": "Login existing test user",
+      "method": "POST",
+      "path": "/",
+      "body": {"action": "login", "email": "test_bax_001@example.com", "password": "testpass123"},
+      "expectedStatus": 200,
+      "bodyMatcher": "none"
+    },
+    {
+      "name": "Login user",
+      "method": "POST",
+      "path": "/",
+      "body": {"action": "login", "email": "test_bax_001@example.com", "password": "testpass123"},
+      "expectedStatus": 200,
+      "bodyMatcher": "none"
+    },
+    {
+      "name": "Wrong password",
+      "method": "POST",
+      "path": "/",
+      "body": {"action": "login", "email": "test_bax_001@example.com", "password": "wrongpass"},
+      "expectedStatus": 401,
+      "bodyMatcher": "none"
+    }
+  ]
+}
