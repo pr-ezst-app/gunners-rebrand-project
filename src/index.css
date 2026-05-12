@@ -4,8 +4,15 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --background: 0 0% 4%;
+    --foreground: 0 0% 96%;
+
+    --bax-red: #e01c1c;
+    --bax-red-dim: #8b0000;
+    --bax-black: #0a0a0a;
+    --bax-surface: #111111;
+    --bax-border: #222222;
+    --bax-muted: #444444;
 
     --card: 0 0% 100%;
     --card-foreground: 222.2 84% 4.9%;
@@ -97,5 +104,285 @@
 
   body {
     @apply bg-background text-foreground;
+    background-color: #0a0a0a;
+    color: #f5f5f5;
+    font-family: "Space Mono", monospace;
+    cursor: crosshair;
   }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  ::selection {
+    background: #e01c1c;
+    color: #fff;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a0a0a;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #e01c1c;
+  }
+}
+
+@layer utilities {
+  .font-bebas {
+    font-family: "Bebas Neue", sans-serif;
+    letter-spacing: 0.05em;
+  }
+
+  .font-barlow {
+    font-family: "Barlow Condensed", sans-serif;
+  }
+
+  .font-mono-bax {
+    font-family: "Space Mono", monospace;
+  }
+
+  .glitch {
+    position: relative;
+  }
+
+  .glitch::before,
+  .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .glitch::before {
+    animation: glitch1 3s infinite linear;
+    color: #e01c1c;
+    clip-path: polygon(0 20%, 100% 20%, 100% 40%, 0 40%);
+  }
+
+  .glitch::after {
+    animation: glitch2 3s infinite linear;
+    color: #fff;
+    clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%);
+  }
+
+  .noise-bg {
+    position: relative;
+  }
+
+  .noise-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.06;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .bax-border {
+    border: 1px solid #222;
+  }
+
+  .bax-border-red {
+    border: 1px solid #e01c1c;
+  }
+
+  .bax-btn {
+    background: #e01c1c;
+    color: #fff;
+    font-family: "Barlow Condensed", sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.65rem 1.75rem;
+    border: none;
+    cursor: pointer;
+    transition:
+      background 0.15s,
+      transform 0.1s;
+    clip-path: polygon(
+      0 0,
+      calc(100% - 8px) 0,
+      100% 8px,
+      100% 100%,
+      8px 100%,
+      0 calc(100% - 8px)
+    );
+  }
+
+  .bax-btn:hover {
+    background: #ff2222;
+    transform: translateY(-1px);
+  }
+
+  .bax-btn-outline {
+    background: transparent;
+    color: #e01c1c;
+    font-family: "Barlow Condensed", sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.65rem 1.75rem;
+    border: 1px solid #e01c1c;
+    cursor: pointer;
+    transition:
+      background 0.15s,
+      color 0.15s;
+    clip-path: polygon(
+      0 0,
+      calc(100% - 8px) 0,
+      100% 8px,
+      100% 100%,
+      8px 100%,
+      0 calc(100% - 8px)
+    );
+  }
+
+  .bax-btn-outline:hover {
+    background: #e01c1c;
+    color: #fff;
+  }
+
+  .red-line {
+    width: 48px;
+    height: 3px;
+    background: #e01c1c;
+    display: block;
+  }
+
+  .section-num {
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 7rem;
+    color: #1a1a1a;
+    position: absolute;
+    top: -1rem;
+    right: 0;
+    line-height: 1;
+    user-select: none;
+    pointer-events: none;
+  }
+}
+
+@keyframes glitch1 {
+  0%,
+  90%,
+  100% {
+    transform: none;
+    opacity: 0;
+  }
+  92% {
+    transform: translate(-3px, 0) skewX(-5deg);
+    opacity: 0.7;
+  }
+  94% {
+    transform: translate(3px, 0) skewX(5deg);
+    opacity: 0.5;
+  }
+  96% {
+    transform: translate(-2px, 0);
+    opacity: 0.8;
+  }
+  98% {
+    transform: translate(2px, 0);
+    opacity: 0.4;
+  }
+}
+
+@keyframes glitch2 {
+  0%,
+  85%,
+  100% {
+    transform: none;
+    opacity: 0;
+  }
+  87% {
+    transform: translate(3px, 2px) skewX(8deg);
+    opacity: 0.6;
+  }
+  89% {
+    transform: translate(-3px, -2px) skewX(-8deg);
+    opacity: 0.4;
+  }
+  91% {
+    transform: none;
+    opacity: 0;
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s ease forwards;
+}
+
+.animate-delay-100 {
+  animation-delay: 0.1s;
+  opacity: 0;
+}
+.animate-delay-200 {
+  animation-delay: 0.2s;
+  opacity: 0;
+}
+.animate-delay-300 {
+  animation-delay: 0.3s;
+  opacity: 0;
+}
+.animate-delay-400 {
+  animation-delay: 0.4s;
+  opacity: 0;
+}
+.animate-delay-500 {
+  animation-delay: 0.5s;
+  opacity: 0;
+}
+
+.cursor-blink {
+  animation: blink 1s step-end infinite;
+}
+
+.scanline-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: rgba(224, 28, 28, 0.15);
+  animation: scanline 8s linear infinite;
+  pointer-events: none;
+  z-index: 9999;
 }
